@@ -1,0 +1,271 @@
+/* ============================
+   Design System Variables
+   ============================ */
+:root {
+    --color-primary: #00b8d4;
+    --color-text: #333;
+    --color-text-light: #666;
+    --color-link: #00b8d4;
+    --color-link-hover: #0097a7;
+    --color-bg: #fff;
+    --color-border: #e0e0e0;
+    --font-family: 'Prompt', 'Segoe UI', sans-serif;
+    --border-radius: 12px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+/* ============================
+   Base Styles
+   ============================ */
+.App {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    font-family: var(--font-family);
+}
+
+.App h1 {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ============================
+   Search Container
+   ============================ */
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--spacing-md);
+}
+
+.search-container label {
+    font-weight: 500;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+    font-family: var(--font-family);
+}
+
+.search-container input::placeholder {
+    color: #aaa;
+}
+
+/* ============================
+   Article Container
+   ============================ */
+.article-container {
+    width: 100%;
+}
+
+.trip-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* ============================
+   Trip Card
+   ============================ */
+.trip-card {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    position: relative;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.trip-card .main-image {
+    width: 220px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    flex-shrink: 0;
+}
+
+.trip-card .trip-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.trip-card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.trip-card h2 a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.trip-card h2 a:hover {
+    color: var(--color-link);
+}
+
+.trip-card .description {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.trip-card .read-more-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    margin-left: var(--spacing-sm);
+}
+
+.trip-card .read-more-link:hover {
+    color: var(--color-link-hover);
+}
+
+/* ============================
+   Tag List
+   ============================ */
+.tag-list {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.tag-list .tag-link {
+    color: var(--color-link);
+    text-decoration: underline;
+}
+
+.tag-list .tag-link:hover {
+    color: var(--color-link-hover);
+}
+
+/* ============================
+   Image Gallery (Thumbnails)
+   ============================ */
+.image-gallery {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+.image-gallery img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.image-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* ============================
+   Copy Link Button
+   ============================ */
+.copy-link-btn {
+    position: absolute;
+    right: var(--spacing-md);
+    bottom: var(--spacing-md);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.copy-link-btn:hover {
+    border-color: var(--color-link);
+}
+
+/* ============================
+   Loading & Error States
+   ============================ */
+.loading,
+.error {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--color-text-light);
+}
+
+.error {
+    color: #e53935;
+}
+
+/* ============================
+   Responsive Design
+   ============================ */
+@media (max-width: 640px) {
+    .trip-card {
+        flex-direction: column;
+    }
+
+    .trip-card .main-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .image-gallery img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ============================
+   Toast Notification
+   ============================ */
+.toast {
+    position: absolute;
+    bottom: 60px;
+    right: var(--spacing-md);
+    background: #333;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    animation: fadeInOut 2s ease;
+    z-index: 100;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
