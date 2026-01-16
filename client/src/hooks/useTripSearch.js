@@ -3,6 +3,7 @@ import axios from 'axios';
 
 export const useTripSearch = () => {
     const [searchText, setSearchText] = useState('');
+    const [selectedTags, setSelectedTags] = useState([]);
     const [trips, setTrips] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -24,5 +25,35 @@ export const useTripSearch = () => {
         fetchTrips();
     }, [searchText]);
 
-    return { searchText, setSearchText, trips, loading, error };
+    // Client-side filter by selected tags
+    const filteredTrips = selectedTags.length > 0
+        ? trips.filter(trip =>
+            selectedTags.every(tag => trip.tags.includes(tag))
+        )
+        : trips;
+
+    // Toggle tag selection
+    const toggleTag = (tag) => {
+        setSelectedTags(prev =>
+            prev.includes(tag)
+                ? prev.filter(t => t !== tag)
+                : [...prev, tag]
+        );
+    };
+
+    // Clear all selected tags
+    const clearTags = () => {
+        setSelectedTags([]);
+    };
+
+    return {
+        searchText,
+        setSearchText,
+        selectedTags,
+        toggleTag,
+        clearTags,
+        trips: filteredTrips,
+        loading,
+        error
+    };
 };
